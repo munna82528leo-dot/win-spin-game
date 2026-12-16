@@ -1,36 +1,34 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucky Wheel Rush</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: radial-gradient(circle at top, #184e32, #091c12 75%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 16px;
-      gap: 16px;
-    }
-    .balance-box {
-      background: rgba(22, 59, 38, 0.95);
-      border: 2px solid #f5b921;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-size: 18px;
-      font-weight: bold;
-      color: #ffd859;
-    }
-    .wheel-wrap {
-      position: relative;
-      width: 290px;
-      height: 290px;
-      display
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Wheel Rush</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0d2618;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:14px}
+.box{background:#163b26;border:2px solid #f5b921;padding:8px 18px;border-radius:20px;font-weight:bold;color:#ffd859}
+canvas{border-radius:50%;border:5px solid #f5b921}
+input,button{padding:10px 16px;border-radius:8px;border:none;font-weight:bold}
+button{background:#f5b921;color:#111}
+</style>
+</head>
+<body>
+<div class="box">পয়েন্ট: <span id="bal">1000</span></div>
+<canvas id="w" width="260" height="260"></canvas>
+<div>
+<input id="bet" type="number" value="100" min="10">
+<button id="btn">SPIN</button>
+</div>
+<div id="msg">স্পিন করুন</div>
+<script>
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
+const items=["2x","0x","1.5x","0.5x","3x","1x","0x","5x"],mults=[2,0,1.5,0.5,3,1,0,5],cols=["#c92a2a","#2b2d42","#d97706","#1d3557","#b91c1c","#2a9d8f","#2b2d42","#eab308"];
+let bal=1000,ang=0,busy=false;
+const c=document.getElementById("w"),ctx=c.getContext("2d"),balEl=document.getElementById("bal"),betEl=document.getElementById("bet"),btn=document.getElementById("btn"),msg=document.getElementById("msg");
+function draw(){const r=125,s=Math.PI*2/8;ctx.clearRect(0,0,260,260);items.forEach((t,i)=>{ctx.beginPath();ctx.moveTo(130,130);ctx.arc(130,130,r,ang+i*s,ang+(i+1)*s);ctx.closePath();ctx.fillStyle=cols[i];ctx.fill();ctx.save();ctx.translate(130,130);ctx.rotate(ang+i*s+s/2);ctx.fillStyle="#fff";ctx.font="bold 15px Arial";ctx.fillText(t,72,5);ctx.restore()})}
+btn.onclick=()=>{if(busy)return;const b=parseInt(betEl.value)||0;if(b<10||b>bal){msg.textContent="সঠিক পয়েন্ট দিন";return}busy=true;bal-=b;balEl.textContent=bal;msg.textContent="ঘুরছে...";const endAng=ang+Math.PI*10+Math.random()*6.28,t0=performance.now(),start=ang;function step(now){const p=Math.min((now-t0)/2500,1);ang=start+(endAng-start)*(1-Math.pow(1-p,3));draw();if(p<1)requestAnimationFrame(step);else{const s=Math.PI*2/8,idx=Math.floor(((Math.PI*1.5-(ang%(Math.PI*2))+Math.PI*2)%(Math.PI*2))/s)%8,win=Math.round(b*mults[idx]);bal+=win;balEl.textContent=bal;msg.textContent=win>0?`জিতেছেন ${win} (${items[idx]})`:`পড়ল ${items[idx]}`;busy=false}}requestAnimationFrame(step)};
+draw();
+</script>
+</body>
+</html>
