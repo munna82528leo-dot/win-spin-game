@@ -6,19 +6,31 @@
   <title>Lucky Wheel Rush</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #0d2618;
+      background: radial-gradient(circle at top, #184e32, #091c12 75%);
       color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
+      padding: 16px;
       gap: 16px;
     }
     .balance-box {
-      background: #163b26;
-      padding: 10px 20px;
-      border
+      background: rgba(22, 59, 38, 0.95);
+      border: 2px solid #f5b921;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ffd859;
+    }
+    .wheel-wrap {
+      position: relative;
+      width: 290px;
+      height: 290px;
+      display
