@@ -1,34 +1,302 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lucky Wheel Rush</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#0d2618;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:14px}
-.box{background:#163b26;border:2px solid #f5b921;padding:8px 18px;border-radius:20px;font-weight:bold;color:#ffd859}
-canvas{border-radius:50%;border:5px solid #f5b921}
-input,button{padding:10px 16px;border-radius:8px;border:none;font-weight:bold}
-button{background:#f5b921;color:#111}
-</style>
-</head>
-<body>
-<div class="box">পয়েন্ট: <span id="bal">1000</span></div>
-<canvas id="w" width="260" height="260"></canvas>
-<div>
-<input id="bet" type="number" value="100" min="10">
-<button id="btn">SPIN</button>
-</div>
-<div id="msg">স্পিন করুন</div>
-<script>
-const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
-const items=["2x","0x","1.5x","0.5x","3x","1x","0x","5x"],mults=[2,0,1.5,0.5,3,1,0,5],cols=["#c92a2a","#2b2d42","#d97706","#1d3557","#b91c1c","#2a9d8f","#2b2d42","#eab308"];
-let bal=1000,ang=0,busy=false;
-const c=document.getElementById("w"),ctx=c.getContext("2d"),balEl=document.getElementById("bal"),betEl=document.getElementById("bet"),btn=document.getElementById("btn"),msg=document.getElementById("msg");
-function draw(){const r=125,s=Math.PI*2/8;ctx.clearRect(0,0,260,260);items.forEach((t,i)=>{ctx.beginPath();ctx.moveTo(130,130);ctx.arc(130,130,r,ang+i*s,ang+(i+1)*s);ctx.closePath();ctx.fillStyle=cols[i];ctx.fill();ctx.save();ctx.translate(130,130);ctx.rotate(ang+i*s+s/2);ctx.fillStyle="#fff";ctx.font="bold 15px Arial";ctx.fillText(t,72,5);ctx.restore()})}
-btn.onclick=()=>{if(busy)return;const b=parseInt(betEl.value)||0;if(b<10||b>bal){msg.textContent="সঠিক পয়েন্ট দিন";return}busy=true;bal-=b;balEl.textContent=bal;msg.textContent="ঘুরছে...";const endAng=ang+Math.PI*10+Math.random()*6.28,t0=performance.now(),start=ang;function step(now){const p=Math.min((now-t0)/2500,1);ang=start+(endAng-start)*(1-Math.pow(1-p,3));draw();if(p<1)requestAnimationFrame(step);else{const s=Math.PI*2/8,idx=Math.floor(((Math.PI*1.5-(ang%(Math.PI*2))+Math.PI*2)%(Math.PI*2))/s)%8,win=Math.round(b*mults[idx]);bal+=win;balEl.textContent=bal;msg.textContent=win>0?`জিতেছেন ${win} (${items[idx]})`:`পড়ল ${items[idx]}`;busy=false}}requestAnimationFrame(step)};
-draw();
-</script>
-</body>
-</html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lucky Wheel Rush</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-dark: #091d12;
+      --bg-card: #123321;
+      --bg-panel: #0d2618;
+      --gold: #f4b41a;
+      --gold-bright: #ffd447;
+      --red-btn: linear-gradient(180deg, #e05a47 0%, #9e2a22 100%);
+      --green-btn: linear-gradient(180deg, #2ecc71 0%, #1b8a4b 100%);
+      --text-main: #ffffff;
+      --text-muted: #9ec4ae;
+    }
+
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 15%, #16442b 0%, var(--bg-dark) 72%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 78px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 6px;
+      gap: 8px;
+    }
+
+    .bal-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10, 31, 19, 0.92);
+      border: 1.5px solid rgba(244, 180, 26, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    .chip-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: conic-gradient(#fff 0 45deg, #e11d48 45deg 90deg, #fff 90deg 135deg, #e11d48 135deg 180deg, #fff 180deg 225deg, #e11d48 225deg 270deg, #fff 270deg 315deg, #e11d48 315deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .chip-icon span {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #e11d48;
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(16, 44, 28, 0.9);
+      color: #cfe8d9;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      background: rgba(16, 44, 28, 0.9);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .pill-group button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #cfe8d9;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Main Arena */
+    .screen {
+      display: none;
+      padding: 6px 14px 12px;
+      flex: 1;
+    }
+    .screen.active { display: block; }
+
+    .wheel-stage {
+      position: relative;
+      width: 292px;
+      height: 292px;
+      margin: 6px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-pointer {
+      position: absolute;
+      top: -6px;
+      z-index: 20;
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid var(--gold-bright);
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.65));
+    }
+
+    .outer-ring {
+      position: relative;
+      width: 276px;
+      height: 276px;
+      border-radius: 50%;
+      background: #1b2220;
+      border: 6px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.55), inset 0 0 18px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+
+    canvas#potCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .center-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #18442c 0%, #0a2014 85%);
+      border: 5px solid var(--gold);
+      box-shadow: 0 0 20px rgba(0,0,0,0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 10;
+      padding: 8px;
+    }
+
+    .pot-label { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+    .pot-value { font-size: 32px; font-weight: 900; line-height: 1.05; margin: 2px 0; }
+    .pot-sub { font-size: 11px; color: var(--text-muted); }
+    .pot-timer { font-size: 20px; font-weight: 800; color: var(--gold-bright); margin-top: 3px; }
+
+    /* Floating player chips around wheel */
+    .player-badge {
+      position: absolute;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .player-badge.p1 { top: 28px; left: 4px; }
+    .player-badge.p2 { top: 28px; right: 4px; }
+    .player-badge.p3 { bottom: 26px; right: 6px; }
+
+    .avatar-chip {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 4px solid #3b82f6;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .player-badge.p2 .avatar-chip { border-color: #ef4444; background: #fde047; color: #111; font-size: 20px; }
+    .player-badge.p3 .avatar-chip { border-color: #22c55e; background: #166534; color: #fff; }
+
+    .chance-tag { color: var(--gold-bright); font-size: 11px; }
+
+    /* Recent wins + write */
+    .feed-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .win-stack { display: flex; flex-direction: column; gap: 6px; }
+
+    .win-pill {
+      background: rgba(13, 38, 24, 0.92);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .win-pill .amt { color: #4ade80; margin-left: 4px; }
+
+    .write-btn {
+      background: rgba(16, 44, 28, 0.95);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bet Box */
+    .bet-card {
+      background: rgba(14, 41, 26, 0.92);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .bet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .bet-top .chance-num { color: #f87171; font-weight: 800; }
+    .bet-top .bet-lbl { font-weight: 800; font-size: 15px; }
+
+    .presets-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover { color: #fff; }
+
+    .bet-input-wrap {
+      background: #081910;
+      border: 1px solid rgba(255,2
