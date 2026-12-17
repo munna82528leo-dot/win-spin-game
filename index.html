@@ -210,4 +210,745 @@
 
     .p-avatar {
       width: 44px;
-      height: 
+      height: 44px;
+      border-radius: 50%;
+      border: 4px solid #3b82f6;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.55);
+    }
+
+    .p-chip.top .p-avatar { border-color: #cbd5e1; background: #111827; font-size: 18px; }
+    .p-chip.right .p-avatar { border-color: #a855f7; background: #6d28d9; }
+    .p-pct { color: var(--gold-bright); font-size: 11px; }
+
+    /* Winners + Write */
+    .feed-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .winners { display: flex; flex-direction: column; gap: 5px; }
+
+    .win-item {
+      background: rgba(11, 33, 21, 0.92);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .win-item span { color: #4ade80; margin-left: 4px; }
+
+    .btn-write {
+      background: rgba(16, 44, 28, 0.95);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bet Panel */
+    .bet-panel {
+      background: rgba(12, 37, 23, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+
+    .bet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .bet-head .red-txt { color: #f87171; font-weight: 800; }
+    .bet-head .bold-txt { font-weight: 800; font-size: 15px; }
+
+    .slider-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .step-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 3px;
+      cursor: pointer;
+    }
+
+    .bet-box {
+      background: #07170e;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 5px 8px;
+      width: 88px;
+    }
+
+    .bet-box input {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .btn-bet-main {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: var(--red-grad);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      box-shadow: 0 6px 0 #661712, 0 10px 20px rgba(0,0,0,0.45);
+      cursor: pointer;
+    }
+
+    .btn-bet-main:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Cards for Deposit / Earn / Contests / Withdraw */
+    .section-title { font-size: 24px; font-weight: 900; margin: 8px 0 12px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #07170e;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 12px;
+      gap: 4px;
+    }
+
+    .sub-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .sub-tab.active { background: var(--card-2); color: #fff; }
+
+    .coin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .coin-box {
+      background: var(--card-2);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .coin-box.selected { border-color: var(--gold); background: #19472d; }
+    .coin-box strong { display: block; font-size: 15px; }
+    .coin-box small { color: var(--muted); font-size: 11px; }
+
+    .btn-gold {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 13px;
+      background: var(--gold-grad);
+      color: #161616;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 5px 0 #8a5600;
+      cursor: pointer;
+    }
+
+    .btn-blue {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--blue-grad);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .ref-link-box {
+      background: #07170e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #cde8d8;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .lvl-card {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .lvl-card.active-lvl { border-color: var(--gold); }
+    .lvl-card b { display: block; font-size: 14px; color: var(--gold-bright); margin-bottom: 4px; }
+
+    .contest-banner {
+      background: linear-gradient(135deg, #1b4d30 0%, #0d2618 100%);
+      border: 1.5px solid rgba(245, 185, 33, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #091d12;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .msg-line {
+      text-align: center;
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    /* Bottom Dock */
+    .dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: #091e13;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 60;
+    }
+
+    .dock-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dock-btn.active { color: #fff; }
+
+    .dock-center-orb {
+      width: 58px;
+      height: 58px;
+      margin: -18px auto 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff6454, #b91c1c);
+      border: 5px solid #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="bal-badge">
+      <div class="chip-star"><span>★</span></div>
+      <span id="topBalance">28.60</span>
+    </div>
+    <div class="header-right">
+      <button class="circle-btn" onclick="goPage('history')" title="History">↺</button>
+      <div class="dual-pill">
+        <button onclick="setNotice('Live chat opened (demo)')">💬</button>
+        <button onclick="setNotice('Settings opened (demo)')">⚙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAY -->
+  <div id="page-play" class="page active">
+    <div class="stage">
+      <div class="pointer-top"></div>
+
+      <div class="p-chip left">
+        <span id="b1">5</span>
+        <div class="p-avatar">🚴</div>
+        <span class="p-pct" id="p1">17.86%</span>
+      </div>
+
+      <div class="p-chip top">
+        <span id="b2">2</span>
+        <div class="p-avatar">😎</div>
+        <span class="p-pct" id="p2">7.14%</span>
+      </div>
+
+      <div class="p-chip right">
+        <span id="b3">8</span>
+        <div class="p-avatar" style="font-size:10px;">Valérie</div>
+        <span class="p-pct" id="p3">28.57%</span>
+      </div>
+
+      <div class="wheel-frame">
+        <canvas id="wheelCanvas" width="268" height="268"></canvas>
+        <div class="hub">
+          <div class="hub-lbl">Pot</div>
+          <div class="hub-pot" id="potVal">28</div>
+          <div class="hub-sub" id="playersTxt">5 players in the round</div>
+          <div class="hub-time" id="timerVal">3 sec</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feed-bar">
+      <div class="winners" id="winnerFeed">
+        <div class="win-item">Rashid <span>+942</span></div>
+        <div class="win-item">Стасик <span>+59.40</span></div>
+      </div>
+      <button class="btn-write" onclick="postChat()">💬 Write</button>
+    </div>
+
+    <div class="bet-panel">
+      <div class="bet-head">
+        <div>A bet of <span id="betShow">1</span> gives a <span class="red-txt" id="chanceShow">3.45%</span> chance</div>
+        <div class="bold-txt">Bet</div>
+      </div>
+      <div class="slider-bar">
+        <button class="step-btn" onclick="pickAmount('min')">min</button>
+        <button class="step-btn" onclick="pickAmount(0.25)">25%</button>
+        <button class="step-btn" onclick="pickAmount(0.5)">50%</button>
+        <button class="step-btn" onclick="pickAmount(0.75)">75%</button>
+        <button class="step-btn" onclick="pickAmount('max')">max</button>
+        <div class="bet-box">
+          <input id="betAmt" type="number" value="1" min="0.1" step="0.1" oninput="calcChance()" />
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-bet-main" id="spinActionBtn" onclick="runRound()">BET</button>
+    <div class="msg-line" id="playMsg">Ready for next round!</div>
+  </div>
+
+  <!-- DEPOSIT -->
+  <div id="page-deposit" class="page">
+    <div class="section-title">Deposit</div>
+    <div class="card">
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="switchSub(this, 'depInfo')">Demo Chips</button>
+        <button class="sub-tab" onclick="switchSub(this, 'depInfo')">Crypto UI</button>
+        <button class="sub-tab" onclick="switchSub(this, 'depInfo')">History</button>
+      </div>
+      <div class="coin-grid">
+        <div class="coin-box selected" onclick="selectCoin(this, 'BNB')"><strong>BNB</strong><small>BNB Chain</small></div>
+        <div class="coin-box" onclick="selectCoin(this, 'USDT')"><strong>USDT</strong><small>BEP-20</small></div>
+        <div class="coin-box" onclick="selectCoin(this, 'TON')"><strong>TON</strong><small>TON</small></div>
+      </div>
+      <button class="btn-gold" onclick="fakeDeposit(25)">ADD +25 DEMO CHIPS</button>
+      <div class="msg-line" id="depStatus">Selected: BNB (UI simulation only)</div>
+    </div>
+  </div>
+
+  <!-- EARN / INVITE -->
+  <div id="page-earn" class="page">
+    <div class="section-title">Earn</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="color:var(--muted);font-size:12px;">Earned from friends</div>
+          <div style="font-size:24px;font-weight:900;color:var(--gold-bright);" id="refEarned">0.60</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:20px;font-weight:900;" id="refCount">3</div>
+          <div style="color:var(--muted);font-size:12px;">friends</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="color:var(--muted);font-size:12px;margin-bottom:6px;">Your referral link</div>
+      <div class="ref-link-box" id="refLink">https://t.me/lucky_wheel_rush_842_bot?start=16081</div>
+      <button class="btn-blue" onclick="copyInvite()">➤ INVITE</button>
+      <button class="btn-gold" style="margin-top:8px;" onclick="simulateFriendJoin()">+ SIMULATE FRIEND JOIN (+0.20)</button>
+
+      <div class="levels-grid">
+        <div class="lvl-card active-lvl"><b>Level 1</b>4%<br><span id="l1Amt">0.60</span></div>
+        <div class="lvl-card"><b>Level 2</b>2%<br><span>0.00</span></div>
+        <div class="lvl-card"><b>Level 3</b>1%<br><span>0.00</span></div>
+      </div>
+      <div class="msg-line" id="earnStatus"></div>
+    </div>
+  </div>
+
+  <!-- CONTESTS -->
+  <div id="page-contests" class="page">
+    <div class="section-title">Contests</div>
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="switchSub(this, 'cActive')">Active 1</button>
+      <button class="sub-tab" onclick="switchSub(this, 'cUp')">Upcoming</button>
+      <button class="sub-tab" onclick="switchSub(this, 'cFin')">Finished</button>
+    </div>
+
+    <div class="contest-banner">
+      <div style="font-size:11px;color:var(--gold-bright);font-weight:800;">NET WINS</div>
+      <div style="font-size:20px;font-weight:900;margin:2px 0;">🏆 Marathon of Luck</div>
+      <div style="font-size:12px;color:var(--muted);">Dec 15 – Dec 26</div>
+
+      <div class="stats-row">
+        <div><small style="color:var(--muted);">Prize pool</small><br><b style="color:var(--gold-bright);font-size:16px;">$2,000</b></div>
+        <div><small style="color:var(--muted);">Your place</small><br><b>587 of 1 924</b></div>
+        <div><small style="color:var(--muted);">Points</small><br><b id="contestPts">268.00</b></div>
+      </div>
+
+      <div class="lb-row"><span>1. Looser ☠️ @OilVoyageBot</span><span>76,837.60</span></div>
+      <div class="lb-row"><span>2. Леонид Быков</span><span>72,720.00</span></div>
+      <div class="lb-row"><span>3. 💵</span><span>65,609.60</span></div>
+
+      <button class="btn-bet-main" onclick="goPage('play')">PLAY</button>
+    </div>
+  </div>
+
+  <!-- WITHDRAW -->
+  <div id="page-withdraw" class="page">
+    <div class="section-title">Withdraw</div>
+    <div class="card">
+      <div class="coin-grid">
+        <div class="coin-box selected" onclick="selectWdCoin(this, 'BNB', '0.00000241 BNB')"><strong>BNB</strong><small>BNB Chain</small></div>
+        <div class="coin-box" onclick="selectWdCoin(this, 'USDT', '1.00 USDT')"><strong>USDT</strong><small>BEP-20</small></div>
+        <div class="coin-box" onclick="selectWdCoin(this, 'TON', '0.01 TON')"><strong>TON</strong><small>TON</small></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;color:var(--muted);">Amount to withdraw</span>
+        <div>
+          <button class="step-btn" onclick="setWdPct(0.25)">25%</button>
+          <button class="step-btn" onclick="setWdPct(0.5)">50%</button>
+          <button class="step-btn" onclick="setWdPct(1)">All</button>
+        </div>
+      </div>
+
+      <div class="bet-box" style="width:100%;margin-bottom:10px;">
+        <input id="wdAmt" type="number" value="10" min="0.1" step="0.1" />
+      </div>
+
+      <div class="bet-box" style="width:100%;margin-bottom:12px;">
+        <input id="wdAddr" type="text" placeholder="Paste wallet address (demo)" style="text-align:left;font-size:13px;" />
+      </div>
+
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:12px;">
+        <span>Network fee</span>
+        <span id="wdFee" style="color:var(--gold-bright);">0.00000241 BNB</span>
+      </div>
+
+      <button class="btn-gold" onclick="fakeWithdraw()">WITHDRAW</button>
+      <div class="msg-line" id="wdStatus"></div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="page-history" class="page">
+    <div class="section-title">History</div>
+    <div class="card">
+      <p id="histBox" style="color:var(--muted);font-size:13px;margin:0;">No spins yet in this session.</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="dock">
+    <button class="dock-btn" id="dock-deposit" onclick="goPage('deposit')">🏠<span>Deposit</span></button>
+    <button class="dock-btn" id="dock-earn" onclick="goPage('earn')">$<span>Earn</span></button>
+    <button class="dock-btn active" id="dock-play" onclick="goPage('play')"><div class="dock-center-orb">🎮</div></button>
+    <button class="dock-btn" id="dock-contests" onclick="goPage('contests')">🏆<span>Contests</span></button>
+    <button class="dock-btn" id="dock-withdraw" onclick="goPage('withdraw')">👛<span>Withdraw</span></button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    let balance = 28.60;
+    let pot = 28;
+    let players = 5;
+    let timer = 3;
+    let rot = 0;
+    let busy = false;
+    let refEarned = 0.60;
+    let refCount = 3;
+    let contestPts = 268.00;
+    let selectedCoin = "BNB";
+    const logs = [];
+
+    const slices = [
+      { color: "#7c3aed", w: 28.57 },
+      { color: "#2563eb", w: 28.57 },
+      { color: "#ef4444", w: 14.29 },
+      { color: "#16a34a", w: 17.86 },
+      { color: "#374151", w: 10.71 }
+    ];
+
+    const cvs = document.getElementById("wheelCanvas");
+    const ctx = cvs.getContext("2d");
+
+    function drawWheel() {
+      const cx = cvs.width / 2, cy = cvs.height / 2, r = cx - 2;
+      const sum = slices.reduce((a, b) => a + b.w, 0);
+      let a = rot;
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      slices.forEach(s => {
+        const ang = (s.w / sum) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, a, a + ang);
+        ctx.closePath();
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#091d12";
+        ctx.stroke();
+        a += ang;
+      });
+    }
+
+    function syncAll() {
+      document.getElementById("topBalance").textContent = balance.toFixed(2);
+      document.getElementById("potVal").textContent = Math.round(pot);
+      document.getElementById("playersTxt").textContent = `${players} players in the round`;
+      document.getElementById("timerVal").textContent = `${timer} sec`;
+      document.getElementById("refEarned").textContent = refEarned.toFixed(2);
+      document.getElementById("l1Amt").textContent = refEarned.toFixed(2);
+      document.getElementById("refCount").textContent = refCount;
+      document.getElementById("contestPts").textContent = contestPts.toFixed(2);
+      calcChance();
+    }
+
+    function calcChance() {
+      const b = Math.max(0, parseFloat(document.getElementById("betAmt").value) || 0);
+      const p = ((b / (pot + b)) * 100) || 0;
+      document.getElementById("betShow").textContent = b || 0;
+      document.getElementById("chanceShow").textContent = `${p.toFixed(2)}%`;
+    }
+
+    function pickAmount(mode) {
+      const inp = document.getElementById("betAmt");
+      if (mode === "min") inp.value = Math.min(1, balance).toFixed(2);
+      else if (mode === "max") inp.value = Math.max(0.1, balance).toFixed(2);
+      else inp.value = Math.max(0.1, balance * mode).toFixed(2);
+      calcChance();
+    }
+
+    function runRound() {
+      if (busy) return;
+      const b = parseFloat(document.getElementById("betAmt").value);
+      if (!b || b <= 0) { setNotice("Enter a valid bet."); return; }
+      if (b > balance) { setNotice("Not enough chips for this bet."); return; }
+
+      busy = true;
+      document.getElementById("spinActionBtn").disabled = true;
+      balance -= b;
+      pot += b;
+      players += 1;
+      syncAll();
+      setNotice("Spinning pot...");
+
+      const win = Math.random() < (b / pot);
+      const prize = win ? +(pot * 0.92).toFixed(2) : 0;
+      const start = rot;
+      const target = start + (6 + Math.random() * 4) * Math.PI * 2;
+      const t0 = performance.now();
+
+      function tick(now) {
+        const p = Math.min((now - t0) / 2400, 1);
+        rot = start + (target - start) * (1 - Math.pow(1 - p, 3));
+        drawWheel();
+        if (p < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          if (win) {
+            balance += prize;
+            contestPts += prize * 10;
+            addWinner("You 🔥", `+${prize.toFixed(2)}`);
+            setNotice(`Won +${prize.toFixed(2)}!`);
+            logs.unshift(`Won +${prize.toFixed(2)} (bet ${b.toFixed(2)})`);
+          } else {
+            contestPts += b * 2;
+            setNotice("Round finished! Try next round.");
+            logs.unshift(`Bet ${b.toFixed(2)} — no win`);
+          }
+          pot = 15 + Math.floor(Math.random() * 60);
+          players = 3 + Math.floor(Math.random() * 4);
+          timer = 3;
+          busy = false;
+          document.getElementById("spinActionBtn").disabled = false;
+          document.getElementById("histBox").innerHTML = logs.slice(0, 10).join("<br>");
+          syncAll();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function addWinner(name, amt) {
+      const w = document.getElementById("winnerFeed");
+      const d = document.createElement("div");
+      d.className = "win-item";
+      d.innerHTML = `${name} <span>${amt}</span>`;
+      w.prepend(d);
+      if (w.children.length > 2) w.lastElementChild.remove();
+    }
+
+    function postChat() {
+      addWinner("You 💬", "GG!");
+      setNotice("Message sent to round feed.");
+    }
+
+    function goPage(name) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`page-${name}`)?.classList.add("active");
+      document.getElementById(`dock-${name}`)?.classList.add("active");
+    }
+
+    function switchSub(el, tag) {
+      el.parentElement.querySelectorAll(".sub-tab").forEach(x => x.classList.remove("active"));
+      el.classList.add("active");
+      setNotice(`Switched to ${el.textContent}`);
+    }
+
+    function selectCoin(el, c) {
+      el.parentElement.querySelectorAll(".coin-box").forEach(x => x.classList.remove("selected"));
+      el.classList.add("selected");
+      selectedCoin = c;
+      document.getElementById("depStatus").textContent = `Selected ${c} (simulated UI)`;
+    }
+
+    function fakeDeposit(n) {
+      balance += n;
+      syncAll();
+      document.getElementById("depStatus").textContent = `Added +${n} ${selectedCoin} demo chips!`;
+    }
+
+    function copyInvite() {
+      const txt = document.getElementById("refLink").textContent;
+      navigator.clipboard?.writeText(txt);
+      document.getElementById("earnStatus").textContent = "Referral link copied!";
+    }
+
+    function simulateFriendJoin() {
+      refCount += 1;
+      refEarned += 0.20;
+      balance += 0.20;
+      syncAll();
+      document.getElementById("earnStatus").textContent = "Simulated friend joined! +0.20 added.";
+    }
+
+    function selectWdCoin(el, c, fee) {
+      el.parentElement.querySelectorAll(".coin-box").forEach(x => x.classList.remove("selected"));
+      el.classList.add("selected");
+      selectedCoin = c;
+      document.getElementById("wdFee").textContent = fee;
+    }
+
+    function setWdPct(pct) {
+      document.getElementById("wdAmt").value = Math.max(0.1, balance * pct).toFixed(2);
+    }
+
+    function fakeWithdraw() {
+      const amt = parseFloat(document.getElementById("wdAmt").value) || 0;
+      if (amt <= 0 || amt > balance) {
+        document.getElementById("wdStatus").textContent = "Invalid or insufficient balance.";
+        return;
+      }
+      balance -= amt;
+      syncAll();
+      logs.unshift(`Simulated withdraw ${amt.toFixed(2)} (${selectedCoin})`);
+      document.getElementById("histBox").innerHTML = logs.slice(0, 10).join("<br>");
+      document.getElementById("wdStatus").textContent = `Simulated withdraw of ${amt.toFixed(2)} ${selectedCoin} submitted!`;
+    }
+
+    function setNotice(t) {
+      document.getElementById("playMsg").textContent = t;
+    }
+
+    setInterval(() => {
+      if (!busy) {
+        timer = timer > 1 ? timer - 1 : 3;
+        document.getElementById("timerVal").textContent = `${timer} sec`;
+      }
+    }, 1000);
+
+    drawWheel();
+    syncAll();
+  </script>
+</body>
+</html>
